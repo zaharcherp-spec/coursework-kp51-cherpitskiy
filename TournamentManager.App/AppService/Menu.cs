@@ -2,9 +2,10 @@ namespace AppService;
 
 public class Menu
 {
-    public Menu()
+    private readonly Service Service;
+    public Menu(Service service)
     {
-
+        Service = service;
     }
 
     public void Run()
@@ -18,16 +19,20 @@ public class Menu
             Console.WriteLine();
             Console.WriteLine();
             Console.WriteLine();
-            Console.WriteLine();
+            Console.WriteLine("");
 
             string choice = Console.ReadLine();
 
-            switch (choice)
+            string[]? parts = choice?.ToLower().Split(' ');
+
+            switch (parts?[0])
             {
-                case "0":
+                case "exit":
+                    Console.WriteLine("Bye...");
                     return;
 
-                case "1":
+                case "add":
+
                     break;
             }
         }

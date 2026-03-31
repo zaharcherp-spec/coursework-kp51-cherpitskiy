@@ -1,15 +1,17 @@
-﻿using System.ComponentModel.Design;
-using AppService;
+﻿using AppService;
 namespace Main;
 
 class Program
 {
     static void Main()
     {
-        Menu menu = new Menu();
+        Service service = new Service();
+
+        Menu menu = new Menu(service);
         menu.Run();
     }
 }
+
 
 
 
